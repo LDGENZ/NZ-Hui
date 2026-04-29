@@ -1,0 +1,536 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+#app{background:linear-gradient(135deg,#1a0033 0%,#2d0066 50%,#1a0033 100%);min-height:600px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;padding:12px;border-radius:12px;position:relative;}
+.container{max-width:400px;margin:0 auto;padding-bottom:80px}
+.hdr{text-align:center;padding:16px 0 14px;margin-bottom:16px}
+.hdr h1{font-size:26px;font-weight:700;margin-bottom:6px;color:#fff;letter-spacing:-0.5px}
+.hdr p{font-size:13px;color:rgba(255,255,255,0.8)}
+.pg-hdr{text-align:center;margin-bottom:20px}
+.pg-hdr h2{font-size:28px;font-weight:700;color:#fff;margin-bottom:4px}
+.pg-hdr p{font-size:13px;color:rgba(255,255,255,0.7)}
+.banner{background:linear-gradient(135deg,#ff1493 0%,#00bfff 100%);border:2px solid #00ffff;border-radius:16px;padding:22px 16px;text-align:center;margin-bottom:16px}
+.banner h2{font-size:30px;font-weight:700;color:#fff;margin-bottom:6px}
+.banner p{font-size:15px;color:rgba(255,255,255,0.95)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.mi{border:2px solid;border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:all 0.25s;background:rgba(255,255,255,0.02);display:flex;flex-direction:column;align-items:center;gap:10px;min-height:100px;justify-content:center}
+.mi:active{transform:scale(0.96)}
+.mi .ic{font-size:22px}
+.mi span{font-size:14px;font-weight:600;letter-spacing:0.4px}
+.mi-agenda{border-color:#00ffff;color:#00ffff}.mi-transport{border-color:#b366ff;color:#b366ff}.mi-dress{border-color:#cc66ff;color:#cc66ff}.mi-wero{border-color:#ff3366;color:#ff3366}.mi-menus{border-color:#00ffff;color:#00ffff}.mi-facilities{border-color:#cc99ff;color:#cc99ff}.mi-about{border-color:#ff3366;color:#ff3366}.mi-groups{border-color:#00ffff;color:#00ffff}
+.site-btn{width:100%;background:linear-gradient(135deg,#ff1493 0%,#00bfff 100%);border:none;border-radius:12px;padding:14px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.day-tabs{display:flex;gap:8px;margin-bottom:20px;justify-content:center;flex-wrap:wrap}
+.dtab{border:2px solid;border-radius:12px;padding:8px 14px;cursor:pointer;transition:all 0.25s;font-size:13px;font-weight:600;background:rgba(255,255,255,0.02)}
+.dtab.inactive{border-color:#00ffff;color:#00ffff}
+.dtab.active{border-color:#ff1493;color:#fff;background:#ff1493}
+.alist{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;max-height:380px;overflow-y:auto;padding-right:6px}
+.alist::-webkit-scrollbar{width:5px}
+.alist::-webkit-scrollbar-thumb{background:rgba(0,255,255,0.3);border-radius:3px}
+.ei{border-left:4px solid;border-radius:8px;padding:14px;background:rgba(255,255,255,0.03)}
+.ei.d1{border-left-color:#ff1493}.ei.d2{border-left-color:#cc99ff}.ei.d3{border-left-color:#00ffff}
+.et{font-size:14px;font-weight:700;color:#00bfff;margin-bottom:3px}
+.etitle{font-size:14px;font-weight:600;color:#fff;margin-bottom:6px}
+.edet{font-size:12px;color:#fff;margin-bottom:3px}
+.egrp{font-size:11px;color:rgba(255,255,255,0.6);text-align:right;margin-top:6px}
+.bnav{position:sticky;bottom:0;display:flex;justify-content:space-around;border-top:2px solid rgba(0,255,255,0.3);padding-top:10px;background:linear-gradient(135deg,#1a0033 0%,#2d0066 100%);padding-bottom:8px;margin-top:8px}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:all 0.25s;padding:6px 10px;border-radius:8px}
+.ni.active{color:#ff1493;border-bottom:2px solid #ff1493}
+.ni:not(.active){color:rgba(255,255,255,0.6)}
+.ni-icon{font-size:18px}.ni-lbl{font-size:10px;font-weight:500;letter-spacing:0.4px}
+.hidden{display:none}
+.back-btn{background:none;border:none;color:#00ffff;font-size:22px;cursor:pointer;padding:6px;margin-bottom:12px;display:block}
+.dress-sec{margin-bottom:16px}
+.dress-day-hdr{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#00bfff;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(0,255,255,0.3)}
+.ditem{border-left:4px solid #00bfff;border-radius:8px;padding:14px;background:rgba(255,255,255,0.03);margin-bottom:10px}
+.ditem-title{font-size:14px;font-weight:600;color:#00bfff;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.ditem-desc{font-size:12px;color:rgba(255,255,255,0.8);line-height:1.4}
+.wero-intro{background:rgba(255,20,147,0.1);border:2px solid #ff1493;border-radius:16px;padding:18px;text-align:center;margin-bottom:20px}
+.wero-intro h3{font-size:20px;font-weight:700;margin-bottom:10px;color:#ff1493}
+.wero-intro p{font-size:13px;color:rgba(255,255,255,0.9);line-height:1.6;margin-bottom:10px}
+.wero-intro .quote{font-size:12px;color:rgba(255,255,255,0.7);font-style:italic}
+.wero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.wi{border:2px solid;border-radius:14px;padding:20px 12px;text-align:center;cursor:pointer;transition:all 0.25s;background:rgba(255,255,255,0.02);display:flex;flex-direction:column;align-items:center;gap:10px;min-height:120px;justify-content:center}
+.wi:active{transform:scale(0.96)}
+.wi-icon{font-size:26px}.wi-title{font-size:13px;font-weight:600;letter-spacing:0.4px}
+.wi-combat{border-color:#ff1493;color:#ff1493}.wi-score{border-color:#00bfff;color:#00bfff}.wi-whaka{border-color:#b366ff;color:#b366ff}.wi-aroha{border-color:#ff1493;color:#ff1493}
+.chal-intro{background:rgba(255,20,147,0.08);border:2px solid #ff1493;border-radius:16px;padding:20px;margin-bottom:16px;text-align:center}
+.chal-intro h3{font-size:20px;font-weight:700;margin-bottom:10px;color:#ff1493}
+.chal-intro p{font-size:13px;color:rgba(255,255,255,0.9);line-height:1.7;margin-bottom:10px}
+.hbox{background:rgba(0,255,255,0.15);border-left:3px solid #00bfff;padding:10px;border-radius:0 4px 4px 0;font-size:12px;color:rgba(255,255,255,0.85);line-height:1.6}
+.combat-box{background:rgba(255,20,147,0.08);border:2px solid #ff1493;border-radius:16px;padding:20px;margin-bottom:16px}
+.combat-box h3{font-size:20px;font-weight:700;margin-bottom:14px;color:#ff1493;text-align:center}
+.combat-box ol{padding-left:18px;margin-bottom:14px}
+.combat-box ol li{font-size:13px;color:rgba(255,255,255,0.9);line-height:1.8;margin-bottom:6px}
+.hl{background:rgba(0,255,255,0.15);border-left:3px solid #00bfff;padding:10px;margin:10px 0;border-radius:0 4px 4px 0;font-size:12px;font-weight:600;color:rgba(255,255,255,0.9)}
+.jdg{background:rgba(179,102,255,0.15);border-left:3px solid #b366ff;padding:10px;margin:10px 0;border-radius:0 4px 4px 0;font-size:12px;color:rgba(255,255,255,0.9)}
+.rwd{background:rgba(255,215,0,0.1);border-left:3px solid #ffd700;padding:10px;margin:10px 0;border-radius:0 4px 4px 0;font-size:12px;color:rgba(255,255,255,0.9)}
+.ddl{background:rgba(255,20,147,0.15);border-left:3px solid #ff1493;padding:10px;margin:10px 0;border-radius:0 4px 4px 0;font-size:12px;color:rgba(255,255,255,0.9)}
+.sc-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;max-height:380px;overflow-y:auto}
+.sc-row{display:grid;grid-template-columns:36px 1fr 70px;gap:10px;align-items:center;background:rgba(255,255,255,0.03);border:1px solid rgba(0,191,255,0.2);border-radius:8px;padding:10px}
+.pos{font-size:18px;font-weight:700;color:#00bfff;text-align:center}
+.ti{background:rgba(255,255,255,0.05);border:1px solid rgba(0,191,255,0.3);border-radius:6px;padding:7px 10px;color:#fff;font-size:13px;width:100%;outline:none}
+.si{background:rgba(255,255,255,0.05);border:1px solid rgba(255,20,147,0.3);border-radius:6px;padding:7px 10px;color:#ff1493;font-size:13px;font-weight:700;text-align:center;width:100%;outline:none}
+.close-btn{width:100%;background:linear-gradient(135deg,#00bfff 0%,#b366ff 100%);border:none;border-radius:12px;padding:14px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;letter-spacing:0.4px;margin-bottom:16px;text-decoration:none}
+.fb-btn{width:100%;background:linear-gradient(135deg,#b366ff 0%,#00bfff 100%);border:none;border-radius:12px;padding:14px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;letter-spacing:0.4px;margin-bottom:16px;text-decoration:none}
+/* MENUS */
+.menu-day-card{border:2px solid #00ffff;border-radius:14px;padding:18px;margin-bottom:14px;background:rgba(0,255,255,0.04)}
+.menu-day-title{font-size:15px;font-weight:700;color:#00bfff;margin-bottom:4px}
+.menu-day-loc{font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.menu-course{border-left:3px solid #ff1493;border-radius:0 8px 8px 0;padding:10px 14px;background:rgba(255,255,255,0.04);margin-bottom:8px}
+.menu-course:last-child{margin-bottom:0}
+.menu-course-title{font-size:13px;font-weight:700;color:#ff1493;margin-bottom:4px}
+.menu-course-desc{font-size:12px;color:rgba(255,255,255,0.85);line-height:1.6}
+.menu-link{color:#00bfff;text-decoration:underline;font-size:12px}
+/* FACILITIES */
+.fac-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.fac-item{border:2px solid;border-radius:14px;padding:18px 12px;text-align:center;cursor:pointer;transition:all 0.25s;background:rgba(255,255,255,0.02);display:flex;flex-direction:column;align-items:center;gap:8px;min-height:90px;justify-content:center}
+.fac-item:active{transform:scale(0.96)}
+.fac-icon{font-size:24px}.fac-label{font-size:13px;font-weight:600;letter-spacing:0.4px}
+.fac-cyan{border-color:#00ffff;color:#00ffff}.fac-purple{border-color:#b366ff;color:#b366ff}.fac-pink{border-color:#ff3366;color:#ff3366}
+/* ABOUT */
+.about-card{border:2px solid #00ffff;border-radius:14px;padding:18px;margin-bottom:14px;background:rgba(0,255,255,0.04)}
+.about-card-title{font-size:14px;font-weight:700;color:#00bfff;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.about-card-body{font-size:13px;color:rgba(255,255,255,0.85);line-height:1.7}
+.about-tagline{background:linear-gradient(135deg,#ff1493 0%,#00bfff 100%);border-radius:12px;padding:14px;text-align:center;font-size:14px;font-weight:700;color:#fff;margin-bottom:16px}
+/* GROUPS */
+.group-card{border:2px solid #00ffff;border-radius:14px;padding:18px;margin-bottom:14px;background:rgba(0,255,255,0.04)}
+.group-title{font-size:15px;font-weight:700;color:#00bfff;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.group-member{font-size:13px;color:rgba(255,255,255,0.9);padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:8px}
+.group-member:last-child{border-bottom:none;padding-bottom:0}
+</style>
+
+<div id="app">
+<div class="container">
+
+<!-- HOME -->
+<div id="home-page">
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="banner"><h2>GAME ON</h2><p>Auckland & Waiheke Island</p></div>
+  <div class="menu-grid">
+    <div class="mi mi-agenda" onclick="showPage('agenda')"><div class="ic">📅</div><span>Agenda</span></div>
+    <div class="mi mi-transport" onclick="showPage('transport')"><div class="ic">🚐</div><span>Transport</span></div>
+    <div class="mi mi-dress" onclick="showPage('dress')"><div class="ic">👕</div><span>Dress Code</span></div>
+    <div class="mi mi-wero" onclick="showPage('wero')"><div class="ic">💚</div><span>Wero</span></div>
+    <div class="mi mi-menus" onclick="showPage('menus')"><div class="ic">🍽️</div><span>Menus</span></div>
+    <div class="mi mi-facilities" onclick="showPage('facilities')"><div class="ic">🏛️</div><span>Facilities</span></div>
+    <div class="mi mi-about" onclick="showPage('about')"><div class="ic">ℹ️</div><span>About</span></div>
+    <div class="mi mi-groups" onclick="showPage('groups')"><div class="ic">👥</div><span>Groups</span></div>
+  </div>
+  <a href="https://novonordisk.sharepoint.com/:b/r/sites/NZPhoenixRising/Shared%20Documents/Compliance%20Folder%202026/06.%20QTM%20-HUI/Q1%20QTM%20-%20HUI/Site%20Map%202024.%20Master%20copy.pdf?csf=1&web=1&e=Fzlb2l" target="_blank" class="site-btn">🗺️ View Waiheke Island Resort Site Map Here</a>
+  <div class="bnav">
+    <div class="ni active"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni" onclick="showPage('wero')"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- AGENDA -->
+<div id="agenda-page" class="hidden">
+  <button class="back-btn" onclick="showPage('home')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="pg-hdr"><h2>Agenda</h2><p>Your event schedule</p></div>
+  <div class="day-tabs">
+    <div class="dtab active" onclick="switchDay('day1')">Day 1 • Apr 29</div>
+    <div class="dtab inactive" onclick="switchDay('day2')">Day 2 • Apr 30</div>
+    <div class="dtab inactive" onclick="switchDay('day3')">Day 3 • May 1</div>
+  </div>
+  <div id="day1-content" class="alist">
+    <div class="ei d1"><div class="et">⏰ 09:15</div><div class="etitle">Opening</div><div class="edet">👤 CALR</div><div class="edet">📍 Auckland</div></div>
+    <div class="ei d1"><div class="et">⏰ 09:30</div><div class="etitle">Business Etiquette</div><div class="edet">👤 Terry Williams</div><div class="edet">📍 Auckland</div></div>
+    <div class="ei d1"><div class="et">⏰ 11:00</div><div class="etitle">Morning Tea</div><div class="edet">📍 Auckland</div></div>
+    <div class="ei d1"><div class="et">⏰ 11:20</div><div class="etitle">Business Etiquette (Continued)</div><div class="edet">👤 Terry</div><div class="edet">📍 Auckland</div></div>
+    <div class="ei d1"><div class="et">⏰ 13:30</div><div class="etitle">Lunch Break</div><div class="edet">📍 Auckland</div></div>
+    <div class="ei d1"><div class="et">⏰ 14:15</div><div class="etitle">Sales Training – OPEN & CLOSE (Part 1)</div><div class="edet">👤 SHCR / NDJU</div><div class="edet">📍 Auckland</div></div>
+    <div class="ei d1"><div class="et">⏰ 15:30</div><div class="etitle">Afternoon Tea Break</div><div class="edet">📍 Auckland</div></div>
+    <div class="ei d1"><div class="et">⏰ 15:45</div><div class="etitle">Sales Training – OPEN & CLOSE (Part 2)</div><div class="edet">👤 SHCR / NDJU</div><div class="edet">📍 Auckland</div></div>
+    <div class="ei d1"><div class="et">⏰ 16:00</div><div class="etitle">Closing</div><div class="edet">👤 CALR</div><div class="edet">📍 Auckland</div></div>
+    <div class="ei d1"><div class="et">⏰ 16:00</div><div class="etitle">Board Ferry to Waiheke Island</div><div class="edet">📍 Ferry</div></div>
+    <div class="ei d1"><div class="et">⏰ 17:30</div><div class="etitle">Check-in – Waiheke Island Resort</div><div class="edet">📍 Waiheke</div></div>
+    <div class="ei d1"><div class="et">⏰ 18:15</div><div class="etitle">Board Bus to Three Seven Two Restaurant</div><div class="edet">📍 Waiheke</div></div>
+  </div>
+  <div id="day2-content" class="alist hidden">
+    <div class="ei d2"><div class="et">⏰ 08:00</div><div class="etitle">Breakfast</div><div class="edet">👤 All Participants</div><div class="edet">📍 Palm Beach Bar & Bistro</div></div>
+    <div class="ei d2"><div class="et">⏰ 08:30</div><div class="etitle">Group 2 Arrival | Waiheke Island Resort</div><div class="edet">👤 All Participants</div><div class="edet">📍 Waiheke Island Resort – Check In</div></div>
+    <div class="ei d2"><div class="et">⏰ 09:25</div><div class="etitle">Waiata / Opening</div><div class="edet">👤 EYJP / LDMQ</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d2"><div class="et">⏰ 09:45</div><div class="etitle">Marketing Update</div><div class="edet">👤 LGVE</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d2"><div class="et">⏰ 10:35</div><div class="etitle">Morning Tea Break</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d2"><div class="et">⏰ 10:50</div><div class="etitle">Dashboard Update</div><div class="edet">👤 MOCP</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d2"><div class="et">⏰ 11:50</div><div class="etitle">Sales Training – OPEN & CLOSE</div><div class="edet">👤 SHCR</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d2"><div class="et">⏰ 12:30</div><div class="etitle">Lunch Break / NN Way</div><div class="edet">👤 LDMQ</div></div>
+    <div class="ei d2"><div class="et">⏰ 13:15</div><div class="etitle">Sales Training – OPEN & CLOSE (Medical Team Split)</div><div class="edet">👤 SHCR / NDJU</div><div class="edet">📍 Mawhitipana Room and Board Room</div></div>
+    <div class="ei d2"><div class="et">⏰ 14:00</div><div class="etitle">Dinner Meeting Briefing</div><div class="edet">👤 SHCR</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d2"><div class="et">⏰ 15:15</div><div class="etitle">Afternoon Tea Break</div></div>
+    <div class="ei d2"><div class="et">⏰ 15:30</div><div class="etitle">Medical Update</div><div class="edet">👤 NDJU</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d2"><div class="et">⏰ 16:15</div><div class="etitle">Closing</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d2"><div class="et">⏰ 17:45</div><div class="etitle">Board Bus to Mudbrick</div><div class="edet">📍 Waiheke Resort</div></div>
+    <div class="ei d2"><div class="et">⏰ 18:00</div><div class="etitle">Dinner at Mudbrick - 2026 Q1 & Awards</div><div class="edet">📍 Mudbrick - The Private Room & Terrace Deck</div></div>
+    <div class="ei d2"><div class="et">⏰ 20:00</div><div class="etitle">Board Bus to Waiheke Resort</div><div class="edet">📍 Waiheke Resort</div></div>
+  </div>
+  <div id="day3-content" class="alist hidden">
+    <div class="ei d3"><div class="et">⏰ 07:00</div><div class="etitle">Wellness Activity</div><div class="edet">👤 Morning E-Cycle Group & Walk Group</div><div class="edet">📍 Onetangi Beach & Palm Beach</div></div>
+    <div class="ei d3"><div class="et">⏰ 08:45</div><div class="etitle">Hogan Assessment Workshop</div><div class="edet">👤 Presenter: Desiree</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d3"><div class="et">⏰ 12:00</div><div class="etitle">Lunch Break</div><div class="edet">👤 All Attendees</div></div>
+    <div class="ei d3"><div class="et">⏰ 12:30</div><div class="etitle">Hogan Assessment Workshop</div><div class="edet">👤 Presenter: Desiree</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d3"><div class="et">⏰ 13:00</div><div class="etitle">Closing</div><div class="edet">👤 All Attendees</div><div class="edet">📍 Mawhitipana Room</div></div>
+    <div class="ei d3"><div class="et">⏰ 13:15</div><div class="etitle">Bus to Ferry</div><div class="edet">👤 All Attendees</div></div>
+    <div class="ei d3"><div class="et">⏰ 14:00</div><div class="etitle">Ferry to Auckland (AKL)</div><div class="edet">👤 All Attendees</div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni active"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni" onclick="showPage('wero')"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- TRANSPORT -->
+<div id="transport-page" class="hidden">
+  <button class="back-btn" onclick="showPage('home')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="pg-hdr"><h2>Transport</h2><p>Ferry schedules & transfers</p></div>
+  <div class="day-tabs">
+    <div class="dtab active" onclick="switchTransportDay('day1')">Day 1 • Apr 29</div>
+    <div class="dtab inactive" onclick="switchTransportDay('day2')">Day 2 • Apr 30</div>
+    <div class="dtab inactive" onclick="switchTransportDay('day3')">Day 3 • May 1</div>
+  </div>
+  <div id="td1" class="alist">
+    <div class="ei d1"><div class="et">⏰ 4:00 PM</div><div class="etitle">Group 1 Ferry from Auckland to Waiheke Island</div><div class="edet">🚢 Ferry</div><div class="egrp">Group 1</div></div>
+    <div class="ei d1"><div class="et">⏰ 4:40 PM</div><div class="etitle">Catch taxi Kiwi Connect to Waiheke Resort</div><div class="egrp">Group 1</div></div>
+    <div class="ei d1"><div class="et">⏰ 5:00 PM</div><div class="etitle">Arrive at Waiheke Island Resort</div><div class="edet">📍 Waiheke Island Resort – Check In</div><div class="egrp">Group 1</div></div>
+    <div class="ei d1"><div class="et">⏰ 6:15 PM</div><div class="etitle">Catch taxi Kiwi Connect to Three Seven Two Restaurant</div><div class="edet">📍 Three Seven Two – Reservation 06:30 PM</div><div class="egrp">Group 1</div></div>
+    <div class="ei d1"><div class="et">⏰ 8:15 PM</div><div class="etitle">Catch taxi Kiwi Connect to Waiheke Island Resort</div><div class="edet">📍 Waiheke Island Resort</div><div class="egrp">Group 1</div></div>
+  </div>
+  <div id="td2" class="alist hidden">
+    <div class="ei d2"><div class="et">⏰ 7:45 AM</div><div class="etitle">Group 2 Ferry | Auckland → Waiheke Island</div><div class="edet">📍 Ferry Terminal</div><div class="egrp">Group 2</div></div>
+    <div class="ei d2"><div class="et">⏰ 8:00 AM</div><div class="etitle">Breakfast</div><div class="edet">📍 Palm Beach Bar & Bistro</div><div class="egrp">All Participants</div></div>
+    <div class="ei d2"><div class="et">⏰ 8:30 AM</div><div class="etitle">Arrival | Waiheke Island Resort</div><div class="edet">📍 Waiheke Island Resort – Check-in</div><div class="egrp">Group 2</div></div>
+    <div class="ei d2"><div class="et">⏰ 5:45 PM</div><div class="etitle">Depart to Mudbrick Restaurant</div><div class="edet">📍 Fullers Bus • Dinner Reservation: 6:00 PM</div><div class="egrp">All Participants</div></div>
+    <div class="ei d2"><div class="et">⏰ 8:00 PM</div><div class="etitle">Return to Waiheke Island Resort</div><div class="edet">📍 Fullers Bus → Waiheke Island Resort</div><div class="egrp">All Participants</div></div>
+  </div>
+  <div id="td3" class="alist hidden">
+    <div class="ei d3"><div class="et">⏰ 07:00</div><div class="etitle">Wellness Activity</div><div class="edet">👤 Morning E-Cycle Group & Walk Group</div><div class="edet">📍 Onetangi Beach & Palm Beach</div></div>
+    <div class="ei d3"><div class="et">⏰ 08:30</div><div class="etitle">Check-out | Waiheke Resort</div><div class="edet">📍 Resort Reception (place bags in Mawhitipana Room)</div></div>
+    <div class="ei d3"><div class="et">⏰ 13:15</div><div class="etitle">Bus to Ferry</div><div class="edet">👤 All Attendees</div></div>
+    <div class="ei d3"><div class="et">⏰ 14:00</div><div class="etitle">Ferry to Auckland (AKL)</div><div class="edet">👤 All Attendees</div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni active"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni" onclick="showPage('wero')"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- DRESS CODE -->
+<div id="dress-page" class="hidden">
+  <button class="back-btn" onclick="showPage('home')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="pg-hdr"><h2>Dress Code</h2><p>What to wear each day</p></div>
+  <div class="dress-sec">
+    <div class="dress-day-hdr"><span>👔</span><span>Day 1 • 29 April (Auckland)</span></div>
+    <div class="ditem"><div class="ditem-title"><span>✓</span><span>Business Attire</span></div><div class="ditem-desc">Suit, dress shirt, formal shoes. First impressions matter!</div></div>
+    <div class="ditem"><div class="ditem-title"><span>✓</span><span>Dinner at Three Seven Two</span></div><div class="ditem-desc">Keep it classic in plain colours. Wear the floral necklace from your room to add some sparkle! 💎</div></div>
+  </div>
+  <div class="dress-sec">
+    <div class="dress-day-hdr"><span>👕</span><span>Day 2 • 30 April (Waiheke Island)</span></div>
+    <div class="ditem"><div class="ditem-title"><span>✓</span><span>Smart Casual</span></div><div class="ditem-desc">Comfortable blouse/shirt with trousers or smart shorts. Bring a light layer!</div></div>
+    <div class="ditem"><div class="ditem-title"><span>✓</span><span>Dinner at Mudbrick</span></div><div class="ditem-desc">Dress up for a night of delicious food and good vibes! Island Wear Smart Casual. 🍽️✨</div></div>
+  </div>
+  <div class="dress-sec">
+    <div class="dress-day-hdr"><span>🏖️</span><span>Day 3 • 1 May (Team Building)</span></div>
+    <div class="ditem"><div class="ditem-title"><span>✓</span><span>Wellness Activewear</span></div><div class="ditem-desc">Get ready for 7AM wellness activities! Comfortable activewear for your morning boost. 💪</div></div>
+    <div class="ditem"><div class="ditem-title"><span>✓</span><span>Island Wear Smart Casual</span></div><div class="ditem-desc">Casual summer outfit – t-shirt, light dress, linen. Enjoy the island vibes!</div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni active"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni" onclick="showPage('wero')"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- MENUS — updated -->
+<div id="menus-page" class="hidden">
+  <button class="back-btn" onclick="showPage('home')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="pg-hdr"><h2>Menus</h2><p>Dining for each day</p></div>
+
+  <!-- Day 1 -->
+  <div class="menu-day-card">
+    <div class="menu-day-title">Day 1 • 29 April</div>
+    <div class="menu-day-loc">📍 Three Seven Two Restaurant</div>
+    <div class="menu-course">
+      <div class="menu-course-title">Main</div>
+      <div class="menu-course-desc"><a href="#" class="menu-link" onclick="return false;">Check out Menu here</a></div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="menu-day-card">
+    <div class="menu-day-title">Day 2 • 30 April</div>
+    <div class="menu-day-loc">📍 Mudbrick Winery</div>
+    <div class="menu-course">
+      <div class="menu-course-title">Mains</div>
+      <div class="menu-course-desc">Charred corn risotto / Market fish / Braised pork belly</div>
+    </div>
+    <div class="menu-course">
+      <div class="menu-course-title">Dessert</div>
+      <div class="menu-course-desc">Spiced pumpkin mousse / Chocolate parfait / New Zealand cheese</div>
+    </div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="menu-day-card">
+    <div class="menu-day-title">Day 3 • 1 May</div>
+    <div class="menu-day-loc">📍 Waiheke Island Resort</div>
+    <div class="menu-course">
+      <div class="menu-course-title">Buffet Breakfast</div>
+      <div class="menu-course-desc">House made granola cups with yogurt and fresh seasonal fruit · Toasts and spreads · Chef's eggs, bacon, sausages, chef selection vegetables · Juice carafes</div>
+    </div>
+    <div class="menu-course">
+      <div class="menu-course-title">Lunch</div>
+      <div class="menu-course-desc">Resort canapés</div>
+    </div>
+  </div>
+
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni" onclick="showPage('wero')"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- FACILITIES -->
+<div id="facilities-page" class="hidden">
+  <button class="back-btn" onclick="showPage('home')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="pg-hdr"><h2>Facilities</h2><p>Resort amenities & features</p></div>
+  <a href="https://novonordisk.sharepoint.com/:b/r/sites/NZPhoenixRising/Shared%20Documents/Compliance%20Folder%202026/06.%20QTM%20-HUI/Q1%20QTM%20-%20HUI/Site%20Map%202024.%20Master%20copy.pdf?csf=1&web=1&e=Fzlb2l" target="_blank" class="site-btn">🗺️ View Waiheke Island Resort Site Map</a>
+  <div class="fac-grid">
+    <div class="fac-item fac-cyan"><div class="fac-icon">⛳</div><div class="fac-label">Golf Course</div></div>
+    <div class="fac-item fac-purple"><div class="fac-icon">🧖</div><div class="fac-label">Sauna & Spa</div></div>
+    <div class="fac-item fac-pink"><div class="fac-icon">🏊</div><div class="fac-label">Swimming Pool</div></div>
+    <div class="fac-item fac-cyan"><div class="fac-icon">🏋️</div><div class="fac-label">Gym & Fitness</div></div>
+    <div class="fac-item fac-purple"><div class="fac-icon">🍴</div><div class="fac-label">Restaurants</div></div>
+    <div class="fac-item fac-pink"><div class="fac-icon">📶</div><div class="fac-label">WiFi & Lounge</div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni" onclick="showPage('wero')"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about-page" class="hidden">
+  <button class="back-btn" onclick="showPage('home')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="pg-hdr"><h2>About</h2><p>Event information</p></div>
+  <div class="about-card">
+    <div class="about-card-title">🎮 Game On Theme</div>
+    <div class="about-card-body">This event is built around the "Game On" philosophy – where learning becomes an adventure, sharing insights feels like leveling up, and collaboration is the ultimate team achievement.</div>
+  </div>
+  <div class="about-card">
+    <div class="about-card-title">📍 Location</div>
+    <div class="about-card-body">We're splitting time between Auckland (29 April) for Sales Day, then heading to beautiful Waiheke Island (30 April – 1 May) for Strategy and Team Building.</div>
+  </div>
+  <div class="about-card">
+    <div class="about-card-title">🌊 Island Vibes</div>
+    <div class="about-card-body">Relax at our resort facilities, enjoy world-class dining, and build stronger connections with your team in a stunning island setting.</div>
+  </div>
+  <div class="about-tagline">🎮 Game On – learn, share, level up 🎮</div>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni" onclick="showPage('wero')"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- GROUPS — updated from screenshots -->
+<div id="groups-page" class="hidden">
+  <button class="back-btn" onclick="showPage('home')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="pg-hdr"><h2>Groups</h2><p>Participants by group</p></div>
+  <div class="group-card">
+    <div class="group-title">👥 Group 1</div>
+    <div class="group-member">• Viv</div>
+    <div class="group-member">• Carol-Ann</div>
+    <div class="group-member">• Janelle</div>
+    <div class="group-member">• Karim</div>
+    <div class="group-member">• Shelley</div>
+    <div class="group-member">• Hailey</div>
+    <div class="group-member">• Myli</div>
+    <div class="group-member">• Prisca</div>
+    <div class="group-member">• Aldrin</div>
+    <div class="group-member">• Carrie</div>
+    <div class="group-member">• Jade</div>
+    <div class="group-member">• Larissa</div>
+    <div class="group-member">• Conor</div>
+    <div class="group-member">• Hamza</div>
+    <div class="group-member">• Varsha</div>
+    <div class="group-member">• Maria</div>
+  </div>
+  <div class="group-card">
+    <div class="group-title">👥 Group 2</div>
+    <div class="group-member">• Jay</div>
+    <div class="group-member">• Lisa</div>
+    <div class="group-member">• Lissa</div>
+    <div class="group-member">• Laura</div>
+    <div class="group-member">• Yasmin</div>
+    <div class="group-member">• Danielle</div>
+    <div class="group-member">• Monica</div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni" onclick="showPage('wero')"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- WERO HUB -->
+<div id="wero-page" class="hidden">
+  <button class="back-btn" onclick="showPage('home')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="wero-intro">
+    <h3>⚔️ Wero Challenge</h3>
+    <p>A traditional Māori challenge of skill, strategy, and teamwork. Test yourself against your rōpū and earn mana through competition!</p>
+    <div class="quote">"Kia kaha, kia maia – Be strong, be brave"</div>
+  </div>
+  <div class="wero-grid">
+    <div class="wi wi-combat" onclick="showPage('combat')"><div class="wi-icon">⚡</div><div class="wi-title">Wero Combat</div></div>
+    <div class="wi wi-score" onclick="showPage('scoreboard')"><div class="wi-icon">🏆</div><div class="wi-title">Mana Scoreboard</div></div>
+    <div class="wi wi-whaka" onclick="showPage('whakahoki')"><div class="wi-icon">👑</div><div class="wi-title">Whakahoki Korero</div></div>
+    <div class="wi wi-aroha" onclick="showPage('aroha')"><div class="wi-icon">❤️</div><div class="wi-title">Aroha Pics</div></div>
+  </div>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni active"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- COMBAT -->
+<div id="combat-page" class="hidden">
+  <button class="back-btn" onclick="showPage('wero')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="combat-box">
+    <h3>⚡ Wero Combat</h3>
+    <ol>
+      <li><strong>Pair up</strong> (one sales/MSL rep + one head office person - can only be paired once)</li>
+      <li><strong>Pick any random object</strong> around you</li>
+      <li><strong>Record a 2-minute pitch</strong> selling that object as a solution to a real customer problem</li>
+      <li><strong>Submit 1 video</strong> to LDGE teams chat</li>
+    </ol>
+    <div class="hl">Keep it under 2 minutes, have fun with it, and show some teamwork!</div>
+    <div class="jdg">We'll be judging on: charm, enthusiasm, knowledge, problem-to-solution fit, call to action, and collaboration.</div>
+    <div class="rwd">💰 Win tokens you can use in September! Top submissions will earn reward tokens.</div>
+    <div class="ddl">⏰ Submit your video by 01/05 10AM to LDGE. Looking forward to seeing what you come up with!</div>
+  </div>
+  <button class="close-btn" onclick="showPage('wero')">Close Challenge Info</button>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni active"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- SCOREBOARD -->
+<div id="scoreboard-page" class="hidden">
+  <button class="back-btn" onclick="showPage('wero')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="chal-intro" style="background:rgba(0,191,255,0.08);border-color:#00bfff">
+    <h3 style="color:#ff1493">🏆 Mana Scoreboard</h3>
+    <p>Watch this space to see your scores for the hui challenge. LDGE will update this space.</p>
+  </div>
+  <div class="sc-list" id="scoreboard-list"></div>
+  <button class="close-btn" onclick="showPage('wero')">Close Scoreboard</button>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni active"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- WHAKAHOKI -->
+<div id="whakahoki-page" class="hidden">
+  <button class="back-btn" onclick="showPage('wero')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="chal-intro" style="background:rgba(179,102,255,0.08);border-color:#b366ff">
+    <h3 style="color:#b366ff">👑 Whakahoki Korero</h3>
+    <p>This is your opportunity to give feedback about the hui, on what you liked, what could be improved and what do you want to see more of at the next hui.</p>
+  </div>
+  <a href="https://forms.cloud.microsoft.com/e/B9axwdB4gV" target="_blank" class="fb-btn">📝 Open Hui Feedback Form</a>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni active"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+<!-- AROHA PICS -->
+<div id="aroha-page" class="hidden">
+  <button class="back-btn" onclick="showPage('wero')">← Back</button>
+  <div class="hdr"><h1>NZ Hui - April 2026</h1><p>29 April – 1 May 2026</p></div>
+  <div class="chal-intro">
+    <h3>❤️ Aroha Pics</h3>
+    <p>Take photos of your hui experience to boost your points in the mana scoreboard to win tokens for the September Cycle Meeting happening 7th–11th September!</p>
+    <div class="hbox">📸 Capture moments of love and connection throughout the hui. Every photo shared earns you points toward the prize!</div>
+  </div>
+  <button class="close-btn" onclick="showPage('wero')">Back to Wero</button>
+  <div class="bnav">
+    <div class="ni" onclick="showPage('home')"><div class="ni-icon">🏠</div><div class="ni-lbl">Home</div></div>
+    <div class="ni" onclick="showPage('agenda')"><div class="ni-icon">📅</div><div class="ni-lbl">Agenda</div></div>
+    <div class="ni" onclick="showPage('transport')"><div class="ni-icon">🚐</div><div class="ni-lbl">Transport</div></div>
+    <div class="ni" onclick="showPage('dress')"><div class="ni-icon">👕</div><div class="ni-lbl">Dress</div></div>
+    <div class="ni active"><div class="ni-icon">💚</div><div class="ni-lbl">Wero</div></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const PAGES=['home','agenda','transport','dress','wero','combat','scoreboard','whakahoki','aroha','menus','facilities','about','groups'];
+var sbData={};
+for(var i=1;i<=10;i++){sbData['team'+i]='';sbData['score'+i]='0';}
+function showPage(p){
+  PAGES.forEach(function(id){document.getElementById(id+'-page').classList.toggle('hidden',id!==p);});
+  if(p==='agenda') switchDay('day1');
+  if(p==='transport') switchTransportDay('day1');
+  if(p==='scoreboard') renderScoreboard();
+  document.getElementById('app').scrollTop=0;
+}
+function switchDay(day){
+  ['day1','day2','day3'].forEach(function(d){document.getElementById(d+'-content').classList.toggle('hidden',d!==day);});
+  document.querySelectorAll('#agenda-page .dtab').forEach(function(t,i){var days=['day1','day2','day3'];t.classList.toggle('active',days[i]===day);t.classList.toggle('inactive',days[i]!==day);});
+}
+function switchTransportDay(day){
+  [['day1','td1'],['day2','td2'],['day3','td3']].forEach(function(pair){document.getElementById(pair[1]).classList.toggle('hidden',pair[0]!==day);});
+  document.querySelectorAll('#transport-page .dtab').forEach(function(t,i){var days=['day1','day2','day3'];t.classList.toggle('active',days[i]===day);t.classList.toggle('inactive',days[i]!==day);});
+}
+function renderScoreboard(){
+  var list=document.getElementById('scoreboard-list');list.innerHTML='';
+  for(var i=1;i<=10;i++){(function(n){var row=document.createElement('div');row.className='sc-row';row.innerHTML='<div class="pos">'+n+'</div><input type="text" class="ti" placeholder="Team name" value="'+sbData['team'+n]+'" oninput="sbData.team'+n+'=this.value"><input type="number" class="si" placeholder="0" value="'+sbData['score'+n]+'" oninput="sbData.score'+n+'=this.value">';list.appendChild(row);})(i);}
+}
+</script>
